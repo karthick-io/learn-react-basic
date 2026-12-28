@@ -1,0 +1,26 @@
+flowchart TB
+    subgraph Before["BEFORE REACT (Imperative — Plain HTML / JS / jQuery)"]
+        B1["User Action\n(Click / Type)"]
+        B2["Manually Find DOM Nodes\ndocument.getElementById(...)"]
+        B3["Manually Mutate DOM\ninnerHTML, classList, style"]
+        B4["Sync Every Dependent Widget\n(Easy to miss one -> UI bugs)"]
+        B1 --> B2 --> B3 --> B4
+    end
+
+    subgraph After["AFTER REACT (Declarative — UI = fn(state, props))"]
+        A1["User Action\n(onClick / onChange)"]
+        A2["Update State Once\nsetState(newValue)"]
+        A3["React Diffs Virtual DOM\n(Compares old vs new tree)"]
+        A4["Auto-Patch Only Changed Nodes\n(All widgets stay in sync)"]
+        A1 --> A2 --> A3 --> A4
+    end
+
+    subgraph Benefits["Key Benefits of the React Way"]
+        G1["Less Error-Prone:\nNo manual DOM queries"]
+        G2["Reusable Components:\nWrite once, use anywhere"]
+        G3["Single Source of Truth:\nState drives every view"]
+        G4["Fast Updates:\nOnly changed nodes update"]
+    end
+
+    B4 -.->|"Replaced by"| A2
+    A4 --> Benefits

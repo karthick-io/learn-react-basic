@@ -122,6 +122,19 @@ When a user clicks a button or types in an input, React does **not** reload the 
 
 > Mermaid source: [`assets/react-lifecycle-flow.mmd`](assets/react-lifecycle-flow.mmd)
 
+### 5. Before React vs After React (What Changed & Benefits)
+
+![Before React vs After React: How Existing Behaviour Changed and Benefits](assets/react-before-vs-after.svg)
+
+> Mermaid source: [`assets/react-before-vs-after.mmd`](assets/react-before-vs-after.mmd)
+
+| Area | Before React (Plain HTML / JS) | After React | Benefit |
+|------|-------------------------------|-------------|---------|
+| **DOM Updates** | Manually find nodes (`getElementById`) and edit `innerHTML` / `classList` | Update state once (`setState`); React diffs the Virtual DOM and patches changes | Fewer UI bugs & less boilerplate |
+| **UI Structure** | Repeated HTML blocks across pages | Reusable function components | Write once, reuse everywhere |
+| **Keeping UI in Sync** | Manually update every dependent widget on screen | Single source of truth (`state` drives every component) | Predictable, always-in-sync UI |
+| **Performance** | Easy to trigger unnecessary full redraws | Batched updates & minimal real DOM mutations | Smoother, faster interactions |
+
 ---
 
 ## Every Topic Explained (All 8 Lessons)
