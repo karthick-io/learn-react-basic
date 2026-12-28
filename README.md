@@ -12,7 +12,8 @@ An interactive, beginner-friendly React project built with **React + Vite** to e
 2. [Why Use React?](#why-use-react)
 3. [Pros and Cons of React](#pros-and-cons-of-react)
 4. [What Is Vite? (And Is It Related to React?)](#what-is-vite-and-is-it-related-to-react)
-5. [Every Topic Explained (All 8 Lessons)](#every-topic-explained-all-8-lessons)
+5. [How React Works (Flow Diagrams)](#how-react-works-flow-diagrams)
+6. [Every Topic Explained (All 8 Lessons)](#every-topic-explained-all-8-lessons)
    - [1. Components & JSX](#1-components--jsx)
    - [2. Props (Passing Data)](#2-props-passing-data)
    - [3. State (`useState`)](#3-state-usestate)
@@ -21,9 +22,9 @@ An interactive, beginner-friendly React project built with **React + Vite** to e
    - [6. Lists & Keys](#6-lists--keys)
    - [7. Component Lifecycle (`useEffect`)](#7-component-lifecycle-useeffect)
    - [8. Sharing State (Lifting Up & Context)](#8-sharing-state-lifting-up--context)
-6. [React Interview Questions & Answers](#react-interview-questions--answers)
-7. [Getting Started](#getting-started)
-8. [Project Structure](#project-structure)
+7. [React Interview Questions & Answers](#react-interview-questions--answers)
+8. [Getting Started](#getting-started)
+9. [Project Structure](#project-structure)
 
 ---
 
@@ -90,6 +91,36 @@ Why do we need Vite in this project?
 4. **Optimized production build:** When you run `npm run build`, Vite bundles and minifies your code into a fast `dist/` folder ready to deploy.
 
 Vite is **framework-agnostic** — you can also use Vite with Vue, Svelte, Preact, Solid, or plain JavaScript. Here, it simply acts as the engine that compiles and serves our React code.
+
+---
+
+## How React Works (Flow Diagrams)
+
+### 1. From Your Code to the Browser (React + Vite)
+
+![From Your Code to the Browser (React + Vite Flow)](assets/react-vite-build-flow.svg)
+
+> Mermaid source: [`assets/react-vite-build-flow.mmd`](assets/react-vite-build-flow.mmd)
+
+### 2. How React Updates the Screen (State & Virtual DOM)
+
+When a user clicks a button or types in an input, React does **not** reload the whole page or redraw every HTML tag. It updates only what actually changed:
+
+![How React Updates the Screen (State & Virtual DOM Diffing)](assets/react-rendering-flow.svg)
+
+> Mermaid source: [`assets/react-rendering-flow.mmd`](assets/react-rendering-flow.mmd)
+
+### 3. One-Way Data Flow (Parent & Child)
+
+![One-Way Data Flow (Props Down, Events Up)](assets/react-data-flow.svg)
+
+> Mermaid source: [`assets/react-data-flow.mmd`](assets/react-data-flow.mmd)
+
+### 4. Component Lifecycle (`useEffect`)
+
+![React Component Lifecycle (useEffect)](assets/react-lifecycle-flow.svg)
+
+> Mermaid source: [`assets/react-lifecycle-flow.mmd`](assets/react-lifecycle-flow.mmd)
 
 ---
 

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 356" width="760" height="338" role="img" aria-label="How React Updates the Screen: State and Virtual DOM Diffing">
+  <defs>
+    <style>
+      .title { font: 700 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #202124; }
+      .lane-label { font: 700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.5px; }
+      .node-title-w { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #ffffff; }
+      .node-sub-w { font: 500 9.6px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #e0f2fe; }
+      .node-title { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #202124; }
+      .node-sub { font: 500 9.6px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5f6368; }
+      .edge-label { font: 600 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #3c4043; }
+      .pill { fill: #ffffff; stroke: #dadce0; stroke-width: 1; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="4" y="4" width="792" height="348" rx="14" fill="#f8f9fa" stroke="#dadce0" stroke-width="1.5"/>
+  <text x="24" y="31" class="title">How React Updates the Screen (State &amp; Virtual DOM Diffing)</text>
+
+  <!-- Lane 1: Trigger -->
+  <rect x="20" y="46" width="760" height="84" rx="10" fill="#eef4fe" stroke="#c6dafc" stroke-width="1.2"/>
+  <text x="34" y="64" class="lane-label" fill="#174ea6">1. TRIGGER  (USER OR ASYNC EVENT)</text>
+
+  <!-- Lane 2: React Rendering Engine -->
+  <rect x="20" y="146" width="760" height="90" rx="10" fill="#fef9e7" stroke="#fde293" stroke-width="1.2"/>
+  <text x="34" y="164" class="lane-label" fill="#b06000">2. REACT RENDERING ENGINE  (FAST — IN MEMORY)</text>
+
+  <!-- Lane 3: Commit to Real DOM -->
+  <rect x="20" y="252" width="760" height="84" rx="10" fill="#e6f4ea" stroke="#a8dab5" stroke-width="1.2"/>
+  <text x="34" y="270" class="lane-label" fill="#137333">3. COMMIT PHASE  (REAL BROWSER DOM)</text>
+
+  <!-- Lane 1 Nodes -->
+  <g filter="url(#shadow)">
+    <rect x="42" y="74" width="240" height="46" rx="8" fill="#ffffff" stroke="#c6dafc" stroke-width="1.2"/>
+    <text x="162" y="94" text-anchor="middle" class="node-title">User Interacts</text>
+    <text x="162" y="110" text-anchor="middle" class="node-sub">onClick / onChange / onSubmit</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="370" y="74" width="260" height="46" rx="8" fill="#0284c7"/>
+    <text x="500" y="94" text-anchor="middle" class="node-title-w">Call State Setter</text>
+    <text x="500" y="110" text-anchor="middle" class="node-sub-w">setCount((c) =&gt; c + 1)</text>
+  </g>
+  <path d="M 282 97 L 368 97" fill="none" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M 500 120 L 500 137 L 154 137 L 154 174" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="266" y="128" width="128" height="18" rx="9" class="pill"/>
+  <text x="330" y="140" text-anchor="middle" class="edge-label">Schedules re-render</text>
+
+  <!-- Lane 2 Nodes -->
+  <g filter="url(#shadow)">
+    <rect x="42" y="176" width="224" height="48" rx="8" fill="#ffffff" stroke="#fde293" stroke-width="1.2"/>
+    <text x="154" y="196" text-anchor="middle" class="node-title">Re-run Component</text>
+    <text x="154" y="212" text-anchor="middle" class="node-sub">Compute new JSX output</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="294" y="176" width="212" height="48" rx="8" fill="#ffffff" stroke="#fde293" stroke-width="1.2"/>
+    <text x="400" y="196" text-anchor="middle" class="node-title">Build Virtual DOM</text>
+    <text x="400" y="212" text-anchor="middle" class="node-sub">Lightweight JS tree</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="534" y="176" width="224" height="48" rx="8" fill="#d97706"/>
+    <text x="646" y="196" text-anchor="middle" class="node-title-w">Diff / Reconcile</text>
+    <text x="646" y="212" text-anchor="middle" class="node-sub-w">Compare old vs new tree</text>
+  </g>
+  <path d="M 266 200 L 292 200" fill="none" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 506 200 L 532 200" fill="none" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Connector 2 -> 3 -->
+  <path d="M 646 224 L 646 243 L 222 243 L 222 278" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="372" y="234" width="124" height="18" rx="9" class="pill"/>
+  <text x="434" y="246" text-anchor="middle" class="edge-label">Minimal patch list</text>
+
+  <!-- Lane 3 Nodes -->
+  <g filter="url(#shadow)">
+    <rect x="82" y="280" width="280" height="46" rx="8" fill="#ffffff" stroke="#a8dab5" stroke-width="1.2"/>
+    <text x="222" y="300" text-anchor="middle" class="node-title">Patch Only Changed Nodes</text>
+    <text x="222" y="316" text-anchor="middle" class="node-sub">No full page reload needed</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="444" y="280" width="260" height="46" rx="8" fill="#15803d"/>
+    <text x="574" y="300" text-anchor="middle" class="node-title-w">Updated UI on Screen</text>
+    <text x="574" y="316" text-anchor="middle" class="node-sub-w">Browser repaints changes</text>
+  </g>
+  <path d="M 362 303 L 442 303" fill="none" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

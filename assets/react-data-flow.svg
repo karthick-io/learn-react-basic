@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 310" width="760" height="295" role="img" aria-label="React One-Way Data Flow: Props Down, Events Up">
+  <defs>
+    <style>
+      .title { font: 700 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #202124; }
+      .lane-label { font: 700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.5px; }
+      .node-title-w { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #ffffff; }
+      .node-sub-w { font: 500 9.8px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #e0f2fe; }
+      .node-title { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #202124; }
+      .node-sub { font: 500 9.8px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5f6368; }
+      .edge-label { font: 600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #3c4043; }
+      .note-text { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #137333; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="4" y="4" width="792" height="302" rx="14" fill="#f8f9fa" stroke="#dadce0" stroke-width="1.5"/>
+  <text x="24" y="31" class="title">One-Way Data Flow (Props Down, Events Up)</text>
+
+  <!-- Lane 1: Parent -->
+  <rect x="20" y="46" width="760" height="90" rx="10" fill="#eef4fe" stroke="#c6dafc" stroke-width="1.2"/>
+  <text x="34" y="64" class="lane-label" fill="#174ea6">PARENT COMPONENT  (SINGLE SOURCE OF TRUTH)</text>
+
+  <!-- Lane 2: Children -->
+  <rect x="20" y="168" width="760" height="84" rx="10" fill="#f3f4f6" stroke="#d6d3d1" stroke-width="1.2"/>
+  <text x="34" y="186" class="lane-label" fill="#4b5563">CHILD COMPONENTS  (REUSABLE UI)</text>
+
+  <!-- Parent Node -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="68" width="280" height="56" rx="8" fill="#0284c7"/>
+    <text x="400" y="92" text-anchor="middle" class="node-title-w">Parent Component</text>
+    <text x="400" y="111" text-anchor="middle" class="node-sub-w">const [value, setValue] = useState()</text>
+  </g>
+
+  <!-- Child A -->
+  <g filter="url(#shadow)">
+    <rect x="86" y="192" width="260" height="48" rx="8" fill="#ffffff" stroke="#c6dafc" stroke-width="1.2"/>
+    <text x="216" y="213" text-anchor="middle" class="node-title">Child A — Display</text>
+    <text x="216" y="229" text-anchor="middle" class="node-sub">Reads props (read-only)</text>
+  </g>
+
+  <!-- Child B -->
+  <g filter="url(#shadow)">
+    <rect x="454" y="192" width="260" height="48" rx="8" fill="#ffffff" stroke="#fde293" stroke-width="1.2"/>
+    <text x="584" y="213" text-anchor="middle" class="node-title">Child B — Control</text>
+    <text x="584" y="229" text-anchor="middle" class="node-sub">Input / Button triggers callback</text>
+  </g>
+
+  <!-- Props DOWN to Child A -->
+  <path d="M 320 124 L 216 190" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="150" y="143" width="128" height="20" rx="10" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/>
+  <text x="214" y="156" text-anchor="middle" class="edge-label" fill="#0369a1">Props DOWN (read-only)</text>
+
+  <!-- Props DOWN to Child B -->
+  <path d="M 465 124 L 548 190" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="415" y="143" width="120" height="20" rx="10" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/>
+  <text x="475" y="156" text-anchor="middle" class="edge-label" fill="#0369a1">Props + setter DOWN</text>
+
+  <!-- Event UP from Child B -->
+  <path d="M 620 190 C 655 152 605 110 542 98" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-amber)"/>
+  <rect x="574" y="118" width="144" height="20" rx="10" fill="#ffffff" stroke="#fde293" stroke-width="1"/>
+  <text x="646" y="131" text-anchor="middle" class="edge-label" fill="#b45309">Callback UP (onChange)</text>
+
+  <!-- Bottom Note Bar -->
+  <rect x="20" y="262" width="760" height="32" rx="8" fill="#e6f4ea" stroke="#a8dab5" stroke-width="1.2"/>
+  <text x="400" y="282" text-anchor="middle" class="note-text">Tip: When two siblings need the same data, lift the state up to their common Parent (or use React Context).</text>
+</svg>

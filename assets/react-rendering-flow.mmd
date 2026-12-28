@@ -1,0 +1,22 @@
+flowchart TB
+    subgraph Trigger["1. Trigger (User or Async Event)"]
+        Event["Click / Type / Submit\nonClick, onChange, onSubmit"]
+        Setter["Call State Setter\nsetCount(c => c + 1)"]
+        Event --> Setter
+    end
+
+    subgraph ReactCore["2. React Rendering Engine (In Memory)"]
+        Rerun["Re-run Component\nCompute new JSX tree"]
+        VDOM["Build New Virtual DOM\nLightweight JS objects"]
+        Diff["Reconciliation (Diffing)\nCompare old vs new tree"]
+        Rerun --> VDOM --> Diff
+    end
+
+    subgraph DOM["3. Commit Phase (Browser Screen)"]
+        Patch["Update Only Changed Nodes\nMinimal real DOM mutations"]
+        Paint["Browser Repaints Screen\nUser sees updated UI"]
+        Patch --> Paint
+    end
+
+    Setter -->|"Schedules re-render"| Rerun
+    Diff -->|"Exact diff list"| Patch

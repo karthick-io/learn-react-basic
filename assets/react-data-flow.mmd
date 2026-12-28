@@ -1,0 +1,13 @@
+flowchart TB
+    subgraph Parent["Parent Component (Single Source of Truth)"]
+        State["useState(value)\nOwns state & setter"]
+    end
+
+    subgraph Children["Child Components (Reusable UI)"]
+        ChildA["Child A — Display\nReceives read-only props"]
+        ChildB["Child B — Control\nReceives props + callback"]
+    end
+
+    State -->|"Props flow DOWN (read-only)"| ChildA
+    State -->|"Props + onChange DOWN"| ChildB
+    ChildB -.->|"Calls callback UP on user event"| State

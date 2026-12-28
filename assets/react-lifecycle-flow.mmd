@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph Mount["1. Mount (Born)"]
+        M1["Inserted into DOM"]
+        M2["useEffect setup runs\n(start timer / fetch)"]
+        M1 --> M2
+    end
+
+    subgraph Update["2. Update (Changes)"]
+        U1["State or props change"]
+        U2["Previous cleanup runs\n(if deps changed)"]
+        U3["Re-run useEffect\nwith new values"]
+        U1 --> U2 --> U3
+    end
+
+    subgraph Unmount["3. Unmount (Removed)"]
+        X1["Removed from DOM"]
+        X2["Final cleanup runs\n(clearInterval / abort)"]
+        X1 --> X2
+    end
+
+    M2 -->|"dep changes"| U1
+    U3 -.->|"Next change"| U1
+    M2 -->|"Leaves screen"| X1
+    U3 -->|"Leaves screen"| X1

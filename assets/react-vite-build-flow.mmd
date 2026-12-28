@@ -1,0 +1,19 @@
+flowchart LR
+    subgraph Source["Your Project Files (Developer Writes)"]
+        JSX["JSX Components\nsrc/App.jsx, src/lessons/*"]
+        HTML["index.html\n(empty div#root)"]
+    end
+
+    subgraph Vite["Vite (Build Tool & Dev Server — Not React)"]
+        Trans["Transform JSX -> plain JS\nHot Module Replacement (HMR)"]
+    end
+
+    subgraph Browser["Web Browser (Runtime)"]
+        Entry["src/main.jsx\ncreateRoot(#root).render(App)"]
+        UI["Interactive React UI\nLive in the Browser DOM"]
+    end
+
+    JSX -->|"vite dev / vite build"| Trans
+    Trans -->|"Plain JS bundle"| Entry
+    HTML -->|"Loads module script"| Entry
+    Entry -->|"Mounts root component"| UI
